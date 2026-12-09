@@ -3,681 +3,87 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Font Awesome 学习页 · Font Awesome Free 7.3.1</title>
-  <!-- 在线 CDN（BootCDN 国内镜像），版本与项目内 NuGet 包一致：Bootstrap 5.3.3 / Font Awesome Free 7.3.1 -->
-  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" />
+  <title>学习笔记 · 索引</title>
   <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
   <style>
-    body { background: #f8f9fa; }
-    /* 对齐应用内主题色：motronic.min.css 把 --bs-primary 覆盖为 #009EF7，这里同步一份 */
-    :root { --bs-primary: #009ef7; --bs-primary-rgb: 0, 158, 247; }
-    .page-wrap { max-width: 1080px; }
-    .section-card { background: #fff; border: 1px solid #e9ecef; border-radius: .75rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
-    .section-card > h2 { font-size: 1.15rem; margin-bottom: .25rem; }
-    .section-card > .lead-note { color: #6c757d; font-size: .875rem; margin-bottom: 1rem; }
-    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; }
-    .demo-cell { border: 1px solid #eef0f2; border-radius: .5rem; padding: .75rem .4rem .5rem; text-align: center; background: #fff; }
-    .demo-cell i { display: block; font-size: 1.5rem; margin-bottom: .35rem; color: #009ef7; }
-    .demo-cell code { font-size: .7rem; color: #868e96; background: none; padding: 0; word-break: break-all; }
-    .code-block { border: 1px solid #e9ecef; border-radius: .5rem; overflow: hidden; margin: .75rem 0; background: #fff; }
-    .code-block .code-head { display: flex; justify-content: space-between; align-items: center; padding: .3rem .75rem; background: #f8f9fa; border-bottom: 1px solid #e9ecef; font-size: .78rem; color: #6c757d; }
-    .code-block pre { margin: 0; padding: .75rem; background: #fff; font-size: .82rem; overflow-x: auto; }
-    .code-block pre code { background: none; padding: 0; color: #212529; }
-    .copy-btn { border: 1px solid #dee2e6; background: #fff; border-radius: .25rem; font-size: .75rem; padding: .05rem .5rem; color: #495057; }
-    .copy-btn:hover { background: #f1f3f5; }
-    .code-tight pre { font-size: .72rem; }
-    .code-wrap pre { white-space: pre-wrap; word-break: break-word; }
-    .chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .75rem; background: #e6f7ff; color: #0b7fbf; border-radius: .25rem; padding: .05rem .35rem; margin: 0 .1rem .25rem 0; }
-    .menu-demo { border: 1px solid #e9ecef; border-radius: .5rem; padding: .5rem; max-width: 220px; }
-    .menu-demo a { display: block; padding: .35rem .5rem; color: #495057; text-decoration: none; border-radius: .25rem; font-size: .875rem; }
-    .menu-demo a:hover { background: #f1f3f5; }
-    .menu-demo i { color: #009ef7; margin-right: .5rem; }
-    .toc a { color: #495057; text-decoration: none; font-size: .85rem; }
-    .toc a:hover { color: #009ef7; }
-    .tsmall { font-size: .8rem; color: #868e96; }
-    .badge-soft { background: #e6f7ff; color: #0b7fbf; font-weight: 400; }
-    .warn-box { border-left: 3px solid #f0ad4e; background: #fff9ef; padding: .6rem .85rem; border-radius: .25rem; font-size: .85rem; }
-    .hint-box { border-left: 3px solid #4dabf7; background: #f1f8ff; padding: .6rem .85rem; border-radius: .25rem; font-size: .85rem; }
-    code { color: #c7254e; background: #f9f2f4; padding: .05rem .25rem; border-radius: .2rem; }
+    :root { --brand: #009ef7; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 1.6rem; margin: 0 0 .35rem; }
+    .sub { color: #868e96; font-size: .9rem; margin-bottom: 2rem; }
+    .sub i { color: var(--brand); margin-right: .35rem; }
+
+    /* 列表容器 */
+    .note-list { list-style: none; margin: 0; padding: 0; }
+    .note-list li { margin-bottom: .75rem; }
+
+    /* 单条：整块可点 */
+    .note-list a {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: 1rem 1.15rem;
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: .6rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+    .note-list a:hover {
+      border-color: var(--brand);
+      box-shadow: 0 4px 14px rgba(0, 158, 247, .12);
+      transform: translateY(-1px);
+    }
+    .note-list .ico {
+      flex: 0 0 2.4rem;
+      height: 2.4rem;
+      display: grid;
+      place-items: center;
+      border-radius: .5rem;
+      background: #e6f7ff;
+      color: var(--brand);
+      font-size: 1.05rem;
+    }
+    .note-list .txt { flex: 1 1 auto; min-width: 0; }
+    .note-list .txt strong { display: block; font-size: 1rem; font-weight: 600; }
+    .note-list .txt span { display: block; font-size: .82rem; color: #868e96; margin-top: .1rem; }
+    .note-list .go { color: #ced4da; font-size: .85rem; }
+    .note-list a:hover .go { color: var(--brand); }
+
+    footer { margin-top: 2.5rem; font-size: .78rem; color: #adb5bd; text-align: center; }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <h1>学习笔记</h1>
+    <p class="sub"><i class="fa-solid fa-book-open"></i>按主题归档，持续补充</p>
 
-<div class="page-wrap container py-4">
+    <ul class="note-list">
 
-  <div class="mb-4">
-    <h1 class="h4 mb-1">Font Awesome 学习页</h1>
-    <div class="tsmall">
-      图标字体：<strong>Font Awesome Free 7.3.1</strong>，通过 BootCDN 在线引入（与项目内 <code>BootstrapBlazor.FontAwesome</code> 10.0.3 内置的版本一致），不依赖本机开发服务器，直接双击打开本文件也能看到图标。
-      本页是纯静态 HTML，只演示 CSS 类名；BootstrapBlazor 组件的写法放在第 5 节，以代码形式展示。
-      演示用蓝色已对齐项目主题（motronic 的 primary <code>#009EF7</code>），不是 Bootstrap 默认的 <code>#0d6efd</code>。
-    </div>
-  </div>
-
-  <div class="section-card toc">
-    <div class="row">
-      <div class="col-md-6">
-        <a href="#s1">1. 三件套拆解</a><br />
-        <a href="#s2">2. 风格类：只有 3 种</a><br />
-        <a href="#s3">3. 图标名：按用途分类（7 类 84 个）</a>
-      </div>
-      <div class="col-md-6">
-        <a href="#s4">4. 修饰类：9 组</a><br />
-        <a href="#s5">5. BootstrapBlazor 写法对照</a><br />
-        <a href="#s6">6. 常见坑</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 1 -->
-  <div class="section-card" id="s1">
-    <h2>1. 三件套拆解</h2>
-    <div class="lead-note">一个图标 = 1 个风格类（必填）+ 1 个图标名（必填）+ N 个修饰类（可选，顺序随意）。外面再包一层 <code>&lt;span&gt;</code> 只是为了放大和染色，不属于 Font Awesome 的语法。</div>
-
-    <div class="code-block">
-      <div class="code-head"><span>HTML</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;span style="font-size:1.5rem;color:#009ef7;"&gt;
-  &lt;i class="fa-solid fa-fw fa-bed"&gt;&lt;/i&gt;
-&lt;/span&gt;</code></pre>
-    </div>
-
-    <div class="d-flex align-items-center gap-3 flex-wrap">
-      <span style="font-size:1.5rem;color:#009ef7;"><i class="fa-solid fa-fw fa-bed"></i></span>
-      <div>
-        <span class="chip">外层 span</span> 不是 FA 语法，只负责尺寸和颜色：<code>font-size:1.5rem</code> 放大、<code>color:#009ef7</code> 染蓝，内层 <code>&lt;i&gt;</code> 通过继承拿到颜色<br />
-        <span class="chip">fa-solid</span> 风格：实心、900 字重，加载 <code>fa-solid-900.woff2</code><br />
-        <span class="chip">fa-fw</span> 修饰：把 <code>--fa-width</code> 显式声明为 1.25em（FA7 默认就是这个值，加不加都对齐，见 4.2）<br />
-        <span class="chip">fa-bed</span> 图标名：一张床，码位 <code>\f236</code>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2 -->
-  <div class="section-card" id="s2">
-    <h2>2. 风格类：Free 版只有 3 种</h2>
-    <div class="lead-note">风格类决定用哪个字体文件、哪一档字重，必须写。老写法 <code>fas</code>/<code>far</code>/<code>fab</code> 仍然兼容。</div>
-
-    <div class="demo-grid mb-3">
-      <div class="demo-cell"><i class="fa-solid fa-bed"></i><code>fa-solid</code></div>
-      <div class="demo-cell"><i class="fa-regular fa-envelope"></i><code>fa-regular</code></div>
-      <div class="demo-cell"><i class="fa-brands fa-github"></i><code>fa-brands</code></div>
-    </div>
-
-    <div class="warn-box">
-      <code>fa-regular</code> 只覆盖一部分图标，没有描边版本的图标写它会显示空白；
-      <code>fa-light</code> / <code>fa-thin</code> / <code>fa-duotone</code> / <code>fa-sharp</code> 属于 Pro，这份 CSS 里没有定义，写了不生效。
-    </div>
-
-    <h3 class="h6 mt-4">版本差异：为什么网上到处是 <code>fa fa-user</code></h3>
-    <div class="tsmall mb-2">同一套图标，写法在四个大版本里改了三轮，根源就是“风格类”这个概念从无到有、再到改名。</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-bordered tsmall align-middle mb-2">
-        <thead>
-          <tr><th>版本</th><th>典型写法</th><th>风格怎么表达</th><th>在 7.3.1 里的状态</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>FA 3.x</td><td><code>&lt;i class="icon-user"&gt;</code></td><td>没有风格概念，一套字体</td><td>已废弃，图标类名体系整个换掉了</td></tr>
-          <tr><td>FA 4.x</td><td><code>&lt;i class="fa fa-user"&gt;</code></td><td><code>fa</code> 只是“加载图标字体”的标记，没有任何风格可选，全是实心</td><td>仍能显示（命中基础规则，默认 900 字重），但新代码不要写</td></tr>
-          <tr><td>FA 5.x</td><td><code>&lt;i class="fas fa-user"&gt;</code></td><td>拆成 <code>fas</code> / <code>far</code> / <code>fab</code> 三种</td><td>保留为别名，分别等同 <code>fa-solid</code> / <code>fa-regular</code> / <code>fa-brands</code></td></tr>
-          <tr><td>FA 6.x</td><td><code>&lt;i class="fa-solid fa-user"&gt;</code></td><td>改用全名，可读性最好</td><td>推荐写法，继续有效</td></tr>
-          <tr><td>FA 7.x</td><td>同 FA 6</td><td>全名不变，新增一批修饰类</td><td>本项目所用版本，见 4.3 / 4.5 / 4.6 标注“FA7 新增”的部分</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tsmall mb-1">老代码迁移只有三条映射：<code>fa fa-x</code> → <code>fa-solid fa-x</code>，<code>fas fa-x</code> → <code>fa-solid fa-x</code>，<code>far fa-x</code> → <code>fa-regular fa-x</code>。图标名本身也要换新：<code>fa-plus-circle</code> → <code>fa-circle-plus</code>、<code>fa-subway</code> → <code>fa-train-subway</code>。</div>
-    <div class="tsmall mb-1">能跑不等于该用：<code>fa fa-user</code> 虽然显示正常，但它选不了风格、也区分不出 solid/regular/brands，一旦有人把某个图标写成老名字，排查起来要多绕一圈。看到老写法知道“这是 FA4 时代的代码”就够了。</div>
-    <div class="tsmall mb-1">另一类“版本差异”体现在类名保留上：FA 为了兼容，多数改名图标都留了旧名别名（<code>fa-user-alt</code> 与 <code>fa-user-large</code> 同形、<code>fa-pie-chart</code> 与 <code>fa-chart-pie</code> 同形），所以第 3 节统计出的 2,606 个类名里混着大量别名；但别名不保证永远留，新写代码一律用新名。</div>
-  </div>
-
-  <!-- 3 -->
-  <div class="section-card" id="s3">
-    <h2>3. 图标名：按用途分类</h2>
-    <div class="lead-note">
-      这份 CSS 共 1,992 条图标定义，去重后 2,606 个可用类名（含历史别名，如 <code>fa-train-subway</code> 与 <code>fa-subway</code> 同形）。
-      下面按后台系统里最常见的 7 类用途挑出 84 个，全部在 7.3.1 里逐个核过；查更多名字去 fontawesome.com/icons，记得筛 Free。
-    </div>
-
-    <h3 class="h6 mt-3">3.1 增删改查（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-plus"></i><code>fa-plus</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-pen"></i><code>fa-pen</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-pen-to-square"></i><code>fa-pen-to-square</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-pen-clip"></i><code>fa-pen-clip</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-trash"></i><code>fa-trash</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-trash-can"></i><code>fa-trash-can</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-magnifying-glass"></i><code>fa-magnifying-glass</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-filter"></i><code>fa-filter</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-rotate-right"></i><code>fa-rotate-right</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-floppy-disk"></i><code>fa-floppy-disk</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-eye"></i><code>fa-eye</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-copy"></i><code>fa-copy</code></div>
-    </div>
-    <div class="tsmall mb-3"><code>fa-trash</code> 与 <code>fa-trash-can</code> 是同一码位的两个名字；删除按钮里最常见的组合是 <code>fa-trash</code>，编辑是 <code>fa-pen-to-square</code>（旧名 <code>fa-edit</code>），新增 <code>fa-plus</code>。</div>
-
-    <h3 class="h6 mt-3">3.2 上传下载与文件（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-upload"></i><code>fa-upload</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-download"></i><code>fa-download</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-arrow-up"></i><code>fa-file-arrow-up</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-arrow-down"></i><code>fa-file-arrow-down</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-import"></i><code>fa-file-import</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-export"></i><code>fa-file-export</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-paperclip"></i><code>fa-paperclip</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-cloud-arrow-up"></i><code>fa-cloud-arrow-up</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-cloud-arrow-down"></i><code>fa-cloud-arrow-down</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-zipper"></i><code>fa-file-zipper</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-folder-open"></i><code>fa-folder-open</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-lines"></i><code>fa-file-lines</code></div>
-    </div>
-    <div class="tsmall mb-3">区分两种语义：<code>fa-upload</code> / <code>fa-download</code> 是“动作”，用在按钮上；<code>fa-file-arrow-up</code> / <code>fa-file-import</code> 是“文件来去”，适合放在文件类型或操作列的图标位上。</div>
-
-    <h3 class="h6 mt-3">3.3 人员与组织（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-user"></i><code>fa-user</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-users"></i><code>fa-users</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-user-plus"></i><code>fa-user-plus</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-user-check"></i><code>fa-user-check</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-user-slash"></i><code>fa-user-slash</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-user-gear"></i><code>fa-user-gear</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-user-graduate"></i><code>fa-user-graduate</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-users-line"></i><code>fa-users-line</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-users-rectangle"></i><code>fa-users-rectangle</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-id-card"></i><code>fa-id-card</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-address-card"></i><code>fa-address-card</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-sitemap"></i><code>fa-sitemap</code></div>
-    </div>
-    <div class="tsmall mb-3">宿舍管理系统里用得上的几个：<code>fa-user-graduate</code>（学生）、<code>fa-users-line</code>（班集体）、<code>fa-id-card</code>（学籍/证件）、<code>fa-sitemap</code>（组织结构）。</div>
-
-    <h3 class="h6 mt-3">3.4 校舍与场地（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-house"></i><code>fa-house</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-building"></i><code>fa-building</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-building-columns"></i><code>fa-building-columns</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-building-user"></i><code>fa-building-user</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-school"></i><code>fa-school</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed"></i><code>fa-bed</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-door-open"></i><code>fa-door-open</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-door-closed"></i><code>fa-door-closed</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-map-location-dot"></i><code>fa-map-location-dot</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-clipboard-list"></i><code>fa-clipboard-list</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-clipboard-check"></i><code>fa-clipboard-check</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-calendar-days"></i><code>fa-calendar-days</code></div>
-    </div>
-    <div class="tsmall mb-3"><code>fa-house</code> 是 FA6 起的新名（旧名 <code>fa-home</code>）；<code>fa-door-open</code> / <code>fa-door-closed</code> 天生适合做“在宿 / 离宿”的状态图标，比自造图形省事。</div>
-
-    <h3 class="h6 mt-3">3.5 数据统计与报表（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-chart-pie"></i><code>fa-chart-pie</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-chart-column"></i><code>fa-chart-column</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-chart-line"></i><code>fa-chart-line</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-chart-simple"></i><code>fa-chart-simple</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-table"></i><code>fa-table</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-table-list"></i><code>fa-table-list</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-database"></i><code>fa-database</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-excel"></i><code>fa-file-excel</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-csv"></i><code>fa-file-csv</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-calculator"></i><code>fa-calculator</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-magnifying-glass-chart"></i><code>fa-magnifying-glass-chart</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-trophy"></i><code>fa-trophy</code></div>
-    </div>
-    <div class="tsmall mb-3"><code>fa-chart-column</code> 就是旧写法里的 <code>fa-chart-bar</code>，<code>fa-chart-pie</code> 旧名 <code>fa-pie-chart</code>。<code>fa-file-excel</code> / <code>fa-file-csv</code> 适合做导出按钮。</div>
-
-    <h3 class="h6 mt-3">3.6 状态与提示（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-circle-check"></i><code>fa-circle-check</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-circle-xmark"></i><code>fa-circle-xmark</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-circle-exclamation"></i><code>fa-circle-exclamation</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-triangle-exclamation"></i><code>fa-triangle-exclamation</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-circle-info"></i><code>fa-circle-info</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bell"></i><code>fa-bell</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-flag"></i><code>fa-flag</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-spinner"></i><code>fa-spinner</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-shield-halved"></i><code>fa-shield-halved</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-file-shield"></i><code>fa-file-shield</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-lock"></i><code>fa-lock</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-lock-open"></i><code>fa-lock-open</code></div>
-    </div>
-    <div class="tsmall mb-3">这一组通常会配颜色一起用：成功 <code>text-success</code>、警告 <code>text-warning</code>、危险 <code>text-danger</code>。<code>fa-spinner</code> 单独用是静态图标，加上 <code>fa-spin</code> 才转起来（见 4.6）。</div>
-
-    <h3 class="h6 mt-3">3.7 导航与常用操作（12）</h3>
-    <div class="demo-grid mb-1">
-      <div class="demo-cell"><i class="fa-solid fa-bars"></i><code>fa-bars</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-ellipsis"></i><code>fa-ellipsis</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-ellipsis-vertical"></i><code>fa-ellipsis-vertical</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-gear"></i><code>fa-gear</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-gears"></i><code>fa-gears</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-arrow-left"></i><code>fa-arrow-left</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-arrow-right"></i><code>fa-arrow-right</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-chevron-down"></i><code>fa-chevron-down</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-expand"></i><code>fa-expand</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-print"></i><code>fa-print</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-share-nodes"></i><code>fa-share-nodes</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-right-from-bracket"></i><code>fa-right-from-bracket</code></div>
-    </div>
-    <div class="tsmall mb-3"><code>fa-ellipsis-vertical</code> 就是表格行尾“更多操作”的那三个点；<code>fa-right-from-bracket</code> 是退出登录的经典图标。</div>
-  </div>
-
-  <!-- 4 -->
-  <div class="section-card" id="s4">
-    <h2>4. 修饰类：9 组</h2>
-    <div class="lead-note">修饰类可以叠加，但同一组只取一个：不要同时写 <code>fa-fw fa-width-auto</code>，也不要 <code>fa-2x</code> 配 <code>fa-lg</code>。</div>
-
-    <h3 class="h6 mt-3">4.1 尺寸</h3>
-    <div class="demo-grid mb-2">
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-1x"></i><code>fa-1x</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-2x"></i><code>fa-2x</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-3x"></i><code>fa-3x</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-5x"></i><code>fa-5x</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-2xs"></i><code>fa-2xs</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-sm"></i><code>fa-sm</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-lg"></i><code>fa-lg</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-2xl"></i><code>fa-2xl</code></div>
-    </div>
-    <div class="tsmall mb-3">
-      <code>fa-1x</code>~<code>fa-10x</code> 只放大 font-size；<code>fa-2xs</code>/<code>fa-xs</code>/<code>fa-sm</code>/<code>fa-lg</code>/<code>fa-xl</code>/<code>fa-2xl</code> 还会微调行高和 vertical-align，适合和文字混排。
-    </div>
-
-    <h3 class="h6 mt-3">4.2 宽度：fa-fw 与 fa-width-auto（FA7 有变化）</h3>
-    <div class="row g-3 mb-2">
-      <div class="col-sm-6">
-        <div class="tsmall mb-1">默认（写不写 fa-fw 完全一样）：图标盒固定 1.25em、居中</div>
-        <div class="menu-demo">
-          <a href="#s4"><i class="fa-solid fa-i" style="color:#e03131;"></i>宿舍</a>
-          <a href="#s4"><i class="fa-solid fa-bed"></i><span style="color:#e03131;font-weight:700;">校区</span></a>
-          <a href="#s4"><i class="fa-solid fa-arrow-right-long"></i>就业</a>
-        </div>
-        <div class="code-block mb-0 mt-2 code-tight code-wrap">
-          <div class="code-head"><span>HTML · 不带 fa-fw</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;i class="fa-solid fa-i" style="color:#e03131;"&gt;&lt;/i&gt;宿舍
-&lt;i class="fa-solid fa-bed"&gt;&lt;/i&gt;&lt;span style="color:#e03131;font-weight:700;"&gt;校区&lt;/span&gt;
-&lt;i class="fa-solid fa-arrow-right-long"&gt;&lt;/i&gt;就业</code></pre>
-        </div>
-      </div>
-      <div class="col-sm-6">
-        <div class="tsmall mb-1">加 fa-width-auto：恢复图标自然宽度，文字起点参差</div>
-        <div class="menu-demo">
-          <a href="#s4"><i class="fa-solid fa-width-auto fa-i" style="color:#e03131;"></i>宿舍</a>
-          <a href="#s4"><i class="fa-solid fa-width-auto fa-bed"></i><span style="color:#e03131;font-weight:700;">校区</span></a>
-          <a href="#s4"><i class="fa-solid fa-width-auto fa-arrow-right-long"></i>就业</a>
-        </div>
-        <div class="code-block mb-0 mt-2 code-tight code-wrap">
-          <div class="code-head"><span>HTML · 加 fa-width-auto</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;i class="fa-solid fa-width-auto fa-i" style="color:#e03131;"&gt;&lt;/i&gt;宿舍
-&lt;i class="fa-solid fa-width-auto fa-bed"&gt;&lt;/i&gt;&lt;span style="color:#e03131;font-weight:700;"&gt;校区&lt;/span&gt;
-&lt;i class="fa-solid fa-width-auto fa-arrow-right-long"&gt;&lt;/i&gt;就业</code></pre>
-        </div>
-      </div>
-    </div>
-    <div class="tsmall mb-1">两段代码只差一个类名：右列每个 <code>&lt;i&gt;</code> 上多写了 <code>fa-width-auto</code>，图标名和后面的文字完全一致。第一行 <code>fa-i</code> 图标、第二行“校区”文字之所以是红色，只是普通 CSS：图标用行内 <code>style="color:#e03131"</code>，文字多套了一层 <code>&lt;span&gt;</code> 并加 <code>font-weight:700</code>。图标本身就是字体字形，<code>color</code> 直接生效，与 FA 类名无关。</div>
-    <div class="tsmall mb-2">关键在 FA7 的基础规则：<code>.fa-solid{display:inline-block; text-align:center; width:var(--fa-width,1.25em)}</code>。图标默认就被塞进 <code>1.25em</code> 的方框里居中，而 <code>fa-fw</code> 只做一件事——把 <code>--fa-width</code> 设成 <code>1.25em</code>，和默认值相同，所以加不加看不出区别。<strong>FA6 及更早</strong>的基础规则不带 <code>width</code>，那时才必须靠 <code>fa-fw</code> 对齐；升级到 7 之后这段历史差异就消失了。</div>
-    <div class="hint-box mb-3">用法结论：FA7 下竖排菜单不必专门加 <code>fa-fw</code>，默认已经对齐，项目里沿用只是历史习惯、无害。真正需要手动管的是<strong>特宽图标</strong>——<code>fa-arrow-right-long</code> 这类字形比 1.25em 宽，塞进定宽盒子会左右溢出、贴到文字上，这种位置改用 <code>fa-width-auto</code>（自然宽度）或补一点 <code>margin-right</code>。<code>fa-fw</code> 等价类名 <code>fa-width-fixed</code>。</div>
-
-    <h3 class="h6 mt-3">4.3 画布留白（FA7 新增，共 2 个）</h3>
-    <div class="tsmall mb-2">这一组在 7.3.1 的 CSS 里<strong>只有两个类</strong>：<code>fa-canvas-square</code>、<code>fa-canvas-roomy</code>。没有第三个，也没有可调的 <code>--fa-canvas-*</code> 变量；不写就是 0 留白。两个类都用负 <code>margin-block-end</code> 抵消新增高度，所以不会撑开行高。</div>
-    <div class="row g-3 mb-2">
-      <div class="col-sm-4">
-        <div class="tsmall mb-1">无：字形贴着盒子边</div>
-        <div class="demo-cell mb-0"><i class="fa-solid fa-bed" style="border:1px dashed #ced4da;"></i></div>
-        <div class="code-block code-tight mb-0 mt-2">
-          <div class="code-head"><span>HTML · 无</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;i class="fa-solid fa-bed"&gt;&lt;/i&gt;</code></pre>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="tsmall mb-1">square：上下各留 .125em</div>
-        <div class="demo-cell mb-0"><i class="fa-solid fa-bed fa-canvas-square" style="border:1px dashed #ced4da;"></i></div>
-        <div class="code-block code-tight mb-0 mt-2">
-          <div class="code-head"><span>HTML · square</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;i class="fa-solid fa-bed fa-canvas-square"&gt;&lt;/i&gt;</code></pre>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="tsmall mb-1">roomy：更宽松，左右也留 .125em</div>
-        <div class="demo-cell mb-0"><i class="fa-solid fa-bed fa-canvas-roomy" style="border:1px dashed #ced4da;"></i></div>
-        <div class="code-block code-tight mb-0 mt-2">
-          <div class="code-head"><span>HTML · roomy</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;i class="fa-solid fa-bed fa-canvas-roomy"&gt;&lt;/i&gt;</code></pre>
-        </div>
-      </div>
-    </div>
-    <div class="tsmall mb-1">三列只差一个类名，虚线框是临时给 <code>&lt;i&gt;</code> 加的 <code>border</code>，用来显示图标自身盒子的范围——对比虚线框的高度就能看出 padding 的变化。</div>
-    <div class="tsmall mb-3">规则原文：<code>.fa-canvas-square{padding-block:.125em;margin-block-end:-.125em}</code>、<code>.fa-canvas-roomy{padding-block:.25em;padding-inline:.125em;margin-block-end:-.25em;box-sizing:content-box}</code>。两者都用负 <code>margin-block-end</code> 把多出来的高度抵掉，所以对行高几乎没有影响。</div>
-
-    <h3 class="h6 mt-3">4.4 列表符号：fa-ul + fa-li</h3>
-    <div class="row g-3 mb-2">
-      <div class="col-sm-6">
-        <div class="tsmall mb-1">普通 ul</div>
-        <ul>
-          <li>已完成</li>
-          <li>未完成</li>
-        </ul>
-      </div>
-      <div class="col-sm-6">
-        <div class="tsmall mb-1">fa-ul / fa-li</div>
-        <ul class="fa-ul">
-          <li><i class="fa-solid fa-li fa-check" style="color:#2f9e44;"></i>已完成</li>
-          <li><i class="fa-solid fa-li fa-xmark" style="color:#e03131;"></i>未完成</li>
-        </ul>
-      </div>
-    </div>
-    <div class="code-block">
-      <div class="code-head"><span>HTML</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;ul class="fa-ul"&gt;
-  &lt;li&gt;&lt;i class="fa-solid fa-li fa-check"&gt;&lt;/i&gt;已完成&lt;/li&gt;
-  &lt;li&gt;&lt;i class="fa-solid fa-li fa-xmark"&gt;&lt;/i&gt;未完成&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
-    </div>
-
-    <h3 class="h6 mt-3">4.5 边框与浮动（共 3 个，另有 2 个逻辑属性别名）</h3>
-    <div class="row g-3 mb-2">
-      <div class="col-sm-6">
-        <div class="tsmall mb-1"><code>fa-border</code>：给图标加一圈边框</div>
-        <div class="d-flex gap-3 align-items-center">
-          <div class="demo-cell mb-0" style="width:7rem;"><i class="fa-solid fa-bed fa-border"></i><code>fa-border</code></div>
-          <div class="demo-cell mb-0" style="width:7rem;"><i class="fa-solid fa-bed fa-2x fa-border"></i><code>+ fa-2x</code></div>
-        </div>
-        <div class="code-block code-tight code-wrap mb-0 mt-2">
-          <div class="code-head"><span>HTML · fa-border</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;i class="fa-solid fa-bed fa-border"&gt;&lt;/i&gt;
-&lt;i class="fa-solid fa-bed fa-2x fa-border"&gt;&lt;/i&gt;</code></pre>
-        </div>
-      </div>
-      <div class="col-sm-6">
-        <div class="tsmall mb-1"><code>fa-pull-left</code>：图标左浮动，文字绕排</div>
-        <p class="tsmall">
-          <i class="fa-solid fa-bed fa-2x fa-pull-left" style="color:#009ef7;"></i>
-          左浮动的图标会把后面的文字挤到右侧，行数多时文字还会自动绕到图标下方。后台页面里很少用到，多见于正文排版。
-        </p>
-        <div class="code-block code-tight code-wrap mb-0 mt-2">
-          <div class="code-head"><span>HTML · fa-pull-left</span><button class="copy-btn" data-copy>复制</button></div>
-          <pre><code>&lt;p&gt;
-  &lt;i class="fa-solid fa-bed fa-2x fa-pull-left"&gt;&lt;/i&gt;
-  左浮动的图标会把后面的文字挤到右侧……
-&lt;/p&gt;</code></pre>
-        </div>
-      </div>
-    </div>
-    <div class="tsmall mb-3">完整清单：<code>fa-border</code>（样式可用变量改——<code>--fa-border-width</code> 默认 .0625em、<code>--fa-border-color</code> 默认 #eee、<code>--fa-border-radius</code>、<code>--fa-border-padding</code> 默认 .1875em .25em）、<code>fa-pull-left</code> / <code>fa-pull-right</code>，以及逻辑属性别名 <code>fa-pull-start</code> / <code>fa-pull-end</code>（左右随文字方向自动互换）；浮动的留白由 <code>--fa-pull-margin</code> 控制，默认 .3em。</div>
-
-    <h3 class="h6 mt-3">4.6 动画（共 18 个，其中 1 个是修饰类）</h3>
-    <div class="demo-grid mb-2">
-      <div class="demo-cell"><i class="fa-solid fa-spinner fa-spin"></i><code>fa-spin</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-spinner fa-pulse"></i><code>fa-pulse</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-spinner fa-spin fa-spin-reverse"></i><code>fa-spin-reverse</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-gear fa-spin-snap"></i><code>fa-spin-snap</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-gear fa-spin-snap-4"></i><code>fa-spin-snap-4</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-gear fa-spin-snap-8"></i><code>fa-spin-snap-8</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-heart fa-beat"></i><code>fa-beat</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-heart fa-beat-fade"></i><code>fa-beat-fade</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bell fa-fade"></i><code>fa-fade</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-bounce"></i><code>fa-bounce</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bell fa-shake"></i><code>fa-shake</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-flip"></i><code>fa-flip</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-flip-360"></i><code>fa-flip-360</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-mobile-screen fa-buzz"></i><code>fa-buzz</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-hand fa-wag"></i><code>fa-wag</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-cloud fa-float"></i><code>fa-float</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bell fa-swing"></i><code>fa-swing</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-jello"></i><code>fa-jello</code></div>
-    </div>
-    <div class="table-responsive">
-      <table class="table table-sm table-bordered tsmall align-middle mb-2">
-        <thead>
-          <tr><th>类名</th><th>效果</th><th>默认时长 / 曲线</th><th>可调变量</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>fa-spin</code></td><td>匀速旋转</td><td>2s linear</td><td>全局变量</td></tr>
-          <tr><td><code>fa-spin-pulse</code> / <code>fa-pulse</code></td><td>分 8 步跳格旋转（经典 loading）</td><td>1s steps(8)</td><td>全局变量</td></tr>
-          <tr><td><code>fa-spin-reverse</code></td><td>反向旋转，<strong>修饰类</strong>，必须配 <code>fa-spin</code> 或 <code>fa-pulse</code> 用</td><td>不改时长</td><td>内部即 <code>--fa-animation-direction:reverse</code></td></tr>
-          <tr><td><code>fa-spin-snap</code></td><td>旋转带吸附回弹</td><td>3s linear</td><td>全局变量</td></tr>
-          <tr><td><code>fa-spin-snap-4</code></td><td>四段吸附旋转</td><td>2.4s linear</td><td>全局变量</td></tr>
-          <tr><td><code>fa-spin-snap-8</code></td><td>八段吸附旋转</td><td>4s linear</td><td>全局变量</td></tr>
-          <tr><td><code>fa-beat</code></td><td>心跳缩放</td><td>1s ease-in-out</td><td><code>--fa-beat-scale</code></td></tr>
-          <tr><td><code>fa-beat-fade</code></td><td>缩放 + 忽明忽暗</td><td>1s ease-in-out</td><td><code>--fa-beat-fade-scale</code>、<code>--fa-beat-fade-opacity</code></td></tr>
-          <tr><td><code>fa-fade</code></td><td>透明度呼吸</td><td>1s ease-in-out</td><td><code>--fa-fade-opacity</code></td></tr>
-          <tr><td><code>fa-bounce</code></td><td>弹跳落地</td><td>1s cubic-bezier</td><td><code>--fa-bounce-height</code> 等 8 个</td></tr>
-          <tr><td><code>fa-shake</code></td><td>左右抖动</td><td>.75s ease-in-out</td><td>全局变量</td></tr>
-          <tr><td><code>fa-flip</code></td><td>翻面</td><td>1.5s ease-in-out</td><td><code>--fa-flip-angle</code>、<code>--fa-flip-x/y/z</code></td></tr>
-          <tr><td><code>fa-flip-360</code></td><td>整圈翻转</td><td>1s ease-in-out</td><td><code>--fa-flip-x/y/z</code></td></tr>
-          <tr><td><code>fa-buzz</code></td><td>小幅震动</td><td>.6s linear</td><td><code>--fa-buzz-distance</code></td></tr>
-          <tr><td><code>fa-wag</code></td><td>来回摆动</td><td>.9s ease-out</td><td><code>--fa-wag-angle</code></td></tr>
-          <tr><td><code>fa-float</code></td><td>上下漂浮</td><td>3s ease-in-out</td><td><code>--fa-float-height</code>、<code>--fa-float-drift</code>、<code>--fa-float-tilt</code></td></tr>
-          <tr><td><code>fa-swing</code></td><td>以顶部为轴摆动（<code>transform-origin: top center</code>）</td><td>1.2s ease-out</td><td><code>--fa-swing-angle</code></td></tr>
-          <tr><td><code>fa-jello</code></td><td>果冻抖动</td><td>.9s ease-out</td><td><code>--fa-jello-scale-x</code>、<code>--fa-jello-scale-y</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tsmall mb-1">所有动画共用的 5 个全局变量：<code>--fa-animation-duration</code>、<code>--fa-animation-delay</code>、<code>--fa-animation-direction</code>、<code>--fa-animation-iteration-count</code>（默认 <code>infinite</code>）、<code>--fa-animation-timing</code>。写 <code>style="--fa-animation-duration:3s;--fa-animation-iteration-count:1"</code> 就能只转一圈。</div>
-    <div class="tsmall mb-3">系统开启「减少动态效果」时，这 18 个类的 <code>animation</code> 会被 <code>animation:none!important</code> 直接关掉，属于正常表现。另外这些动画全部只改 <code>transform</code> 和 <code>opacity</code>，不触发布局重排；但页面上同时转十几个图标仍会吃 CPU，后台系统里建议只在“加载中”这类短时状态用。</div>
-
-    <h3 class="h6 mt-3">4.7 旋转与翻转（一次性变换）</h3>
-    <div class="demo-grid mb-2">
-      <div class="demo-cell"><i class="fa-solid fa-bed"></i><code>无</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-rotate-90"></i><code>fa-rotate-90</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-rotate-180"></i><code>fa-rotate-180</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-rotate-270"></i><code>fa-rotate-270</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-rotate-by" style="--fa-rotate-angle:45deg;"></i><code>fa-rotate-by</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-flip-horizontal"></i><code>fa-flip-horizontal</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-flip-vertical"></i><code>fa-flip-vertical</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed fa-flip-both"></i><code>fa-flip-both</code></div>
-    </div>
-    <div class="code-block">
-      <div class="code-head"><span>自定义角度</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;i class="fa-solid fa-bed fa-rotate-by" style="--fa-rotate-angle:45deg;"&gt;&lt;/i&gt;</code></pre>
-    </div>
-
-    <h3 class="h6 mt-3">4.8 叠加：fa-stack（两个图标叠成一个）</h3>
-    <div class="lead-note">三步：外层 <code>&lt;span class="fa-stack"&gt;</code> 定出一个 2em 高 × 2.5em 宽的方框 → 第一个 <code>&lt;i class="fa-stack-2x"&gt;</code> 当<strong>底层大图案</strong>（字号 2em）→ 第二个 <code>&lt;i class="fa-stack-1x"&gt;</code> 当<strong>上层小图案</strong>（字号 1em）。两个子元素都是绝对定位、<code>inset:0</code>、宽 100%、水平居中，所以自动叠在方框正中间。</div>
-    <div class="row g-3 mb-2">
-      <div class="col-sm-4">
-        <div class="tsmall mb-1">只放底层：<code>fa-stack-2x fa-circle</code>（2 倍字号的大圆）</div>
-        <div class="demo-cell mb-0">
-          <span class="fa-stack" style="font-size:1.5rem;border:1px dashed #ced4da;"><i class="fa-solid fa-stack-2x fa-circle" style="color:#009ef7;"></i></span>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="tsmall mb-1">只放上层：<code>fa-stack-1x fa-check</code>（原始字号，居中）</div>
-        <div class="demo-cell mb-0">
-          <span class="fa-stack" style="font-size:1.5rem;border:1px dashed #ced4da;"><i class="fa-solid fa-stack-1x fa-check" style="color:#009ef7;"></i></span>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="tsmall mb-1">两个都放：大圆当底，白色对勾盖在上面</div>
-        <div class="demo-cell mb-0">
-          <span class="fa-stack" style="font-size:1.5rem;border:1px dashed #ced4da;">
-            <i class="fa-solid fa-stack-2x fa-circle" style="color:#009ef7;"></i>
-            <i class="fa-solid fa-stack-1x fa-inverse fa-check"></i>
+      <!-- 新增条目：复制下面这个 <li> 整段，改 href / 图标 / 标题 / 说明 -->
+      <li>
+        <a href="font-awesome.html">
+          <span class="ico"><i class="fa-solid fa-icons"></i></span>
+          <span class="txt">
+            <strong>Font Awesome 学习</strong>
+            <span>FA Free 7.3.1 用法、图标名分类、修饰类，以及 BootstrapBlazor 中的写法</span>
           </span>
-        </div>
-      </div>
-    </div>
-    <div class="tsmall mb-2">虚线框是临时给 <code>fa-stack</code> 容器加的边框，用来看清这个 2.5em 方框——三个方框一样大，变的只是里面放了谁。所以 <code>fa-stack</code> 本身<strong>不画任何图形</strong>，它只负责“定框 + 定位”，尺寸全靠 <code>2x</code>（大）和 <code>1x</code>（小）这两个字号档位。</div>
-    <div class="code-block code-wrap">
-      <div class="code-head"><span>HTML · 叠加结构</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;span class="fa-stack"&gt;
-  &lt;!-- 底层：大圆，字号 2em --&gt;
-  &lt;i class="fa-solid fa-stack-2x fa-circle" style="color:#009ef7;"&gt;&lt;/i&gt;
-  &lt;!-- 上层：白色对勾，字号 1em，盖在圆心 --&gt;
-  &lt;i class="fa-solid fa-stack-1x fa-inverse fa-check"&gt;&lt;/i&gt;
-&lt;/span&gt;</code></pre>
-    </div>
-    <div class="tsmall mb-3">两个容易记错的点：① <code>fa-inverse</code> 就是 <code>color:#fff</code>（规则里写的是 <code>color:var(--fa-inverse,#fff)</code>），专门用来在深色底片上写字，给上层再写行内 <code>color</code> 会把它盖掉；② 想叠三层也可以，但<strong>只能有一个 <code>2x</code></strong>，其余全用 <code>1x</code>，层次用行内 <code>--fa-stack-z-index</code> 调。后台系统里最常见的用法就是这种“图标 + 彩色底片”的徽章。</div>
+          <span class="go"><i class="fa-solid fa-arrow-right-long"></i></span>
+        </a>
+      </li>
 
-    <h3 class="h6 mt-3">4.9 颜色：FA 本身不管</h3>
-    <div class="demo-grid mb-2">
-      <div class="demo-cell"><i class="fa-solid fa-bed text-primary"></i><code>text-primary</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed text-success"></i><code>text-success</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed text-warning"></i><code>text-warning</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed text-danger"></i><code>text-danger</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed text-secondary"></i><code>text-secondary</code></div>
-      <div class="demo-cell"><i class="fa-solid fa-bed" style="color:#7048e8;"></i><code>style="color:…"</code></div>
-    </div>
-    <div class="tsmall mb-2">Font Awesome 没有颜色类，颜色一律来自 Bootstrap 的 <code>text-*</code> 或内联 <code>style</code>。</div>
-    <div class="code-block code-wrap">
-      <div class="code-head"><span>HTML · 三种上色写法</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;!-- 1. Bootstrap 颜色类 --&gt;
-&lt;i class="fa-solid fa-bed text-primary"&gt;&lt;/i&gt;
-&lt;i class="fa-solid fa-bed text-success"&gt;&lt;/i&gt;
-&lt;i class="fa-solid fa-bed text-warning"&gt;&lt;/i&gt;
-&lt;i class="fa-solid fa-bed text-danger"&gt;&lt;/i&gt;
-
-&lt;!-- 2. 行内样式：写死颜色 --&gt;
-&lt;i class="fa-solid fa-bed" style="color:#7048e8;"&gt;&lt;/i&gt;
-
-&lt;!-- 3. 行内样式：跟随主题变量 --&gt;
-&lt;i class="fa-solid fa-bed" style="color:var(--bs-primary);"&gt;&lt;/i&gt;</code></pre>
-    </div>
-    <div class="tsmall mb-1">三种写法的实际规则：</div>
-    <div class="tsmall mb-1">① <code>text-primary</code> 展开是 <code>.text-primary{--bs-text-opacity:1;color:rgba(var(--bs-primary-rgb),var(--bs-text-opacity))!important}</code>——颜色取自根变量 <code>--bs-primary-rgb</code>，末尾带 <code>!important</code>，所以它会压过父级继承色和普通 <code>color</code>，两者混用只有 <code>text-*</code> 生效。</div>
-    <div class="tsmall mb-1">② <code>style="color:…#7048e8"</code> 是三条里优先级最高的普通声明（仅低于 <code>!important</code>），适合固定品牌色。</div>
-    <div class="tsmall mb-3">③ <code>color:var(--bs-primary)</code> 取的是主题变量本身，换主题时图标自动跟着变，比写死十六进制更耐改。图标是字体字形，若不写任何颜色，就继承父元素（如 <code>&lt;a&gt;</code>、<code>&lt;button&gt;</code>）的 <code>color</code>，这也是一种常见做法。</div>
-  </div>
-
-  <!-- 5 -->
-  <div class="section-card" id="s5">
-    <h2>5. BootstrapBlazor 写法对照</h2>
-    <div class="lead-note">
-      静态页渲染不了 Blazor 组件，这里只贴写法。核心差别：BB 组件把 <code>&lt;i&gt;</code> 封装成 <code>Icon</code> 参数，你只传类名字符串。
-    </div>
-
-    <div class="code-block">
-      <div class="code-head"><span>Razor · 按钮</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;Button Text="查询" Icon="fa-solid fa-magnifying-glass" Color="Color.Primary" OnClick="OnQueryClickAsync" /&gt;
-&lt;Button Text="重置" Icon="fa-solid fa-rotate-left" Color="Color.Info" /&gt;
-&lt;Button Icon="fa-solid fa-plus" TooltipText="新增" /&gt;</code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="code-head"><span>C# · 菜单项（MainLayout 里的写法）</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>new() { Text = "宿舍信息", Icon = "fa-solid fa-fw fa-bed", Url = "/table" },
-new() { Text = "班集体管理", Icon = "fa-solid fa-fw fa-users-line", Url = "/modelclasses" }</code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="code-head"><span>Razor · 组件图标 + 手写图标</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;DropdownWidgetItem Icon="fa-regular fa-envelope" BadgeNumber="4" /&gt;
-
-&lt;!-- 需要自己控制结构时，直接写标签 --&gt;
-&lt;a href="#"&gt;&lt;i class="fa-solid fa-cog"&gt;&lt;/i&gt; 设置&lt;/a&gt;</code></pre>
-    </div>
-
-    <h3 class="h6 mt-4">5.1 哪些组件带 Icon 参数</h3>
-    <div class="tsmall mb-2">BB 的做法是：把图标统一做成组件的 <code>Icon</code> 参数，值是<strong>纯类名字符串</strong>，组件内部自己拼成 <code>&lt;i class="…"&gt;</code>。下表按 10.10.2 的 API 注释核过。</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-bordered tsmall align-middle mb-2">
-        <thead>
-          <tr><th>组件</th><th>图标参数</th><th>写法</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>Button</code>（含 <code>LinkButton</code>、<code>PopConfirmButton</code>）</td><td><code>Icon</code>、<code>LoadingIcon</code></td><td><code>&lt;Button Text="查询" Icon="fa-solid fa-magnifying-glass" /&gt;</code></td></tr>
-          <tr><td><code>Menu</code> / <code>MenuItem</code></td><td><code>MenuItem.Icon</code></td><td><code>new() { Text = "宿舍信息", Icon = "fa-solid fa-fw fa-bed", Url = "/table" }</code></td></tr>
-          <tr><td><code>Tab</code> / <code>TabItem</code></td><td><code>TabItem.Icon</code></td><td><code>&lt;TabItem Text="宿舍" Icon="fa-solid fa-bed" /&gt;</code></td></tr>
-          <tr><td><code>Dropdown</code></td><td><code>Dropdown.Icon</code>、<code>DropdownItem.Icon</code></td><td><code>&lt;DropdownItem Text="导出" Icon="fa-solid fa-file-export" /&gt;</code></td></tr>
-          <tr><td><code>DropdownWidget</code></td><td><code>DropdownWidgetItem.Icon</code></td><td><code>&lt;DropdownWidgetItem Icon="fa-regular fa-envelope" BadgeNumber="4" /&gt;</code></td></tr>
-          <tr><td><code>Collapse</code></td><td><code>CollapseItem.Icon</code></td><td><code>&lt;CollapseItem Text="说明" Icon="fa-solid fa-circle-info" /&gt;</code></td></tr>
-          <tr><td><code>Divider</code></td><td><code>Icon</code>、<code>Text</code></td><td><code>&lt;Divider Icon="fa-solid fa-star" Text="标题" /&gt;</code></td></tr>
-          <tr><td><code>Avatar</code></td><td><code>Icon</code>、<code>Text</code>、<code>Url</code></td><td><code>&lt;Avatar Icon="fa-solid fa-user" /&gt;</code></td></tr>
-          <tr><td><code>ContextMenu</code></td><td><code>ContextMenuItem.Icon</code></td><td><code>&lt;ContextMenuItem Text="复制" Icon="fa-regular fa-copy" /&gt;</code></td></tr>
-          <tr><td><code>AutoComplete</code> / <code>AutoFill</code></td><td><code>Icon</code>（输入框左侧的搜索图标）</td><td><code>&lt;AutoComplete Icon="fa-solid fa-magnifying-glass" /&gt;</code></td></tr>
-          <tr><td><code>Breadcrumb</code></td><td><strong>没有</strong> <code>Icon</code> 参数</td><td>只有 <code>Text</code> / <code>Url</code> / <code>CssClass</code>，要图标得自己写模板或手写 <code>&lt;i&gt;</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="h6 mt-4">5.2 菜单：图标挂在 MenuItem 上</h3>
-    <div class="tsmall mb-2">菜单数据源是 <code>MenuItem</code> 列表，图标不给 <code>Menu</code>，而是给每个 <code>MenuItem</code>。<code>Icon</code> 里可以带 <code>fa-fw</code> 这类修饰类——这里没有 <code>&lt;i&gt;</code> 标签可挂，整个字符串就是 class。</div>
-    <div class="code-block code-wrap">
-      <div class="code-head"><span>Razor / C# · 多级菜单</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>new() {
-    Text = "学校查宿",                       // 显示文字
-    Icon = "fa-solid fa-fw fa-building",     // 图标：风格 + 修饰 + 图标名，全塞进一个字符串
-    IsCollapsed = false,                     // 有子项时，false = 默认展开
-    Items = new List&lt;MenuItem&gt;
-    {
-        new() { Text = "检查管理", Icon = "fa-solid fa-fw fa-clipboard-check", Url = "/counter" },
-        new() { Text = "宿舍信息", Icon = "fa-solid fa-fw fa-bed", Url = "/table" },
-    }
-},</code></pre>
-    </div>
-    <div class="tsmall mb-2">三个容易忽略的点：① <code>Url</code> 交给内部 <code>NavLink</code>，写相对路径即可；② <code>Match</code> 默认 <code>NavLinkMatch.Prefix</code>，所以 <code>/table</code> 会连带高亮 <code>/table/detail</code>，要精确匹配写 <code>NavLinkMatch.All</code>；③ <code>Target</code> 控制是否新窗口打开。菜单项本身<strong>没有</strong>颜色属性，想单独染色只能在 <code>Icon</code> 末尾拼 <code>text-danger</code> 这类类名（只染图标），或用 CSS 选择器整行改色。</div>
-
-    <h3 class="h6 mt-4">5.3 按钮：Icon、LoadingIcon、IsAsync</h3>
-    <div class="tsmall mb-2"><code>Icon</code> 为空时不渲染图标；<code>LoadingIcon</code> 的默认值就是 <code>fa-solid fa-spin fa-spinner</code>——这也是 BB 内置图标用 FA 的直接证据。</div>
-    <div class="code-block code-wrap">
-      <div class="code-head"><span>Razor · 按钮的几种组合</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>&lt;!-- 图标 + 文字 --&gt;
-&lt;Button Text="查询" Icon="fa-solid fa-magnifying-glass" Color="Color.Primary" OnClick="OnQueryAsync" /&gt;
-
-&lt;!-- 只有图标，配 Tooltip 说明用途 --&gt;
-&lt;Button Icon="fa-solid fa-plus" TooltipText="新增" IsOutline="true" /&gt;
-
-&lt;!-- 异步按钮：点击后自动禁用，并把图标换成 LoadingIcon --&gt;
-&lt;Button Text="保存" Icon="fa-solid fa-floppy-disk" IsAsync="true" OnClick="OnSaveAsync" /&gt;
-
-&lt;!-- 自定义加载图标 --&gt;
-&lt;Button Text="导出" Icon="fa-solid fa-file-export" LoadingIcon="fa-solid fa-spinner fa-spin-pulse" IsAsync="true" /&gt;</code></pre>
-    </div>
-
-    <h3 class="h6 mt-4">5.4 图标主题：默认就是 fa</h3>
-    <div class="tsmall mb-2">BB 的内置图标（表格工具栏的新增/编辑/删除、对话框右上角关闭、分页箭头等）不是写死的 SVG，而是查图标主题拿类名。主题键值 <code>ThemeKey</code> 默认就是 <code>"fa"</code>，所以<strong>不引 Font Awesome 的 CSS，这些内置图标会一起变方块</strong>。</div>
-    <div class="code-block code-wrap">
-      <div class="code-head"><span>C# · Program.cs（默认配置，通常一行都不用写）</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>builder.Services.AddIconTheme();                 // 注册图标映射服务
-builder.Services.ConfigureIconThemeOptions(o =&gt;
-{
-    o.ThemeKey = "fa";                           // 默认值：使用 font-awesome 图标集
-    // 要替换某个内置图标：
-    // o.TryAddIcons("fa", 新的 FrozenDictionary&lt;ComponentIcons, string&gt;);
-});</code></pre>
-    </div>
-    <div class="code-block code-wrap">
-      <div class="code-head"><span>Razor · 自研组件里取内置图标</span><button class="copy-btn" data-copy>复制</button></div>
-      <pre><code>@inject IIconTheme IconTheme
-
-&lt;i class="@IconTheme.GetIconByKey(ComponentIcons.ButtonLoadingIcon)"&gt;&lt;/i&gt;</code></pre>
-    </div>
-    <div class="tsmall mb-3"><code>ComponentIcons</code> 是个很大的枚举，每个成员对应某组件的某个内置图标（如 <code>ButtonLoadingIcon</code>、<code>AvatarIcon</code>、<code>DatePickBodyNextMonthIcon</code>）。也正因如此，<code>Icon</code> 参数和手写 <code>&lt;i&gt;</code> 最终输出的是同一种标签，二者可以随时混用。</div>
-
-    <div class="warn-box">
-      <code>Icon</code> 参数只接受类名，不能传整段 HTML：写 <code>Icon="&lt;i class='fa-solid fa-plus'&gt;&lt;/i&gt;"</code> 会把它当成类名原样输出，图标不显示。
-      类名需要动态拼接时用 Razor 表达式：<code>Icon="@($"fa-solid {_iconName}")"</code>。
-    </div>
-  </div>
-
-  <!-- 6 -->
-  <div class="section-card" id="s6">
-    <h2>6. 常见坑</h2>
-    <ul class="mb-0">
-      <li>漏写风格类：FA6 起不再支持 <code>fa fa-user</code> 的老写法，少了 <code>fa-solid</code> 就是空白方块。</li>
-      <li>用了 Pro 图标：<code>fa-light</code> / <code>fa-thin</code> / <code>fa-duotone</code> 在 Free 7.3.1 里无定义。</li>
-      <li><code>fa-regular</code> 套在没有描边版本的图标上，同样不显示。</li>
-      <li>静态页直接双击打开（<code>file://</code>）时，<code>/_content/...</code> 会被解析到磁盘根目录，样式全丢；本页因此改用在线 CDN，既能双击打开，也能通过 localhost 访问。</li>
-      <li>内网或断网环境访问不到 CDN 时，图标会变成方块；此时把两行 <code>href</code> 换回项目内的 <code>/_content/BootstrapBlazor.FontAwesome/css/font-awesome.min.css</code> 即可（必须在服务器下访问）。</li>
-      <li>同时引入 CDN 版和 NuGet 包版，两份 CSS 互相覆盖，典型症状是图标错乱或变方块。</li>
-      <li>新增 <code>wwwroot</code> 下的文件后没重新构建：<code>MapStaticAssets()</code> 的资源清单是构建期生成的，需要 <code>dotnet build</code> 或重启调试。</li>
     </ul>
+
+    <footer>GitHub Pages · qqhfeng</footer>
   </div>
-
-  <div class="tsmall text-center py-3">
-    本页位于 <code>wwwroot/learn/font-awesome.html</code>，仅用于学习演示，不参与业务逻辑。
-  </div>
-
-</div>
-
-<script>
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', async function () {
-      var code = btn.closest('.code-block').querySelector('code').innerText;
-      try {
-        await navigator.clipboard.writeText(code);
-        btn.textContent = '已复制';
-      } catch (e) {
-        btn.textContent = '复制失败';
-      }
-      setTimeout(function () { btn.textContent = '复制'; }, 1200);
-    });
-  });
-</script>
-
 </body>
 </html>
